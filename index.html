@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martand Pangrekar | VLSI Design Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      /* Base Styles */
+      :root {
+        --primary: #00a8ff;
+        --secondary: #0097e6;
+        --dark: #121212;
+        --darker: #0a0a0a;
+        --light: #f5f6fa;
+        --gray: #7f8fa6;
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        outline: none;
+      }
+      
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+      }
+      
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--dark);
+        color: var(--light);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: var(--darker);
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 5px;
+      }
+      
+      /* Main Container */
+      main {
+        background-color: rgba(18, 18, 18, 0.85);
+        max-width: 1200px;
+        width: 95%;
+        margin: 2rem auto;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      
+      /* Navbar */
+      .navBar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 2rem;
+        background-color: rgba(10, 10, 10, 0.8);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .navBar h1 {
+        font-size: 1.8rem;
+        font-weight: 600;
+        background: linear-gradient(90deg, var(--primary), #00d2d3);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradientShift 8s ease infinite;
+        background-size: 200% 200%;
+      }
+      
+      .navigationMenu {
+        display: flex;
+        gap: 1rem;
+      }
+      
+      .navigationMenu a {
+        color: var(--gray);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .navigationMenu a::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: var(--transition);
+      }
+      
+      .navigationMenu a:hover {
+        color: var(--light);
+      }
+      
+      .navigationMenu a:hover::before {
+        width: 100%;
+      }
+      
+      /* Hero Section */
+      .heroSection {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 3rem 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .heroSection::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(0, 168, 255, 0.1) 0%, rgba(0, 168, 255, 0) 70%);
+        animation: pulse 15s infinite alternate;
+        z-index: -1;
+      }
+      
+      .profileImage {
+        width: 280px;
+        height: 280px;
+        border-radius: 10px;
+        object-fit: cover;
+        object-position: center;
+        border: 5px solid rgba(0, 168, 255, 0.3);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        transition: var(--transition);
+      }
+      
+      .profileImage:hover {
+        transform: scale(1.03);
+        box-shadow: 0 15px 40px rgba(0, 168, 255, 0.3);
+      }
+      
+      .herosectionDetails {
+        max-width: 600px;
+      }
+      
+      .herosectionDetails h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+        animation: fadeInUp 1s ease;
+      }
+      
+      .herosectionDetails h3 {
+        font-size: 1.5rem;
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+        animation: fadeInUp 1s ease 0.2s both;
+      }
+      
+      .social-icons {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      
+      .social-icons a {
+        color: var(--gray);
+        font-size: 1.8rem;
+        transition: var(--transition);
+      }
+      
+      .social-icons a:hover {
+        color: var(--primary);
+        transform: translateY(-5px);
+      }
+      
+      /* Sections */
+      section {
+        padding: 2rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      
+      section:last-child {
+        border-bottom: none;
+      }
+      
+      section h1 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        display: inline-block;
+        color: var(--light);
+      }
+      
+      section h1::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--primary);
+        border-radius: 3px;
+      }
+      
+      section p, section li {
+        color: var(--gray);
+      }
+      
+      /* About Me */
+      .aboutMe p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+      
+      /* Experience & Education */
+      .experienceItem, .educationItem, .trainingItem {
+        margin-bottom: 2rem;
+        padding-left: 1rem;
+        border-left: 2px solid var(--primary);
+      }
+      
+      .experienceItem h3, .educationItem h3 {
+        font-size: 1.3rem;
+        color: var(--light);
+        margin-bottom: 0.5rem;
+      }
+      
+      .date {
+        color: var(--primary);
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+      
+      .institution {
+        color: var(--gray);
+        font-style: italic;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+      
+      ul {
+        list-style-position: inside;
+      }
+      
+      li {
+        margin-bottom: 0.5rem;
+      }
+      
+      /* Skills & Projects */
+      .skillsAndProjects {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      
+      .skills, .projects {
+        background-color: rgba(10, 10, 10, 0.5);
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transition: var(--transition);
+      }
+      
+      .skills:hover, .projects:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 168, 255, 0.1);
+      }
+      
+      .skills h3 {
+        color: var(--primary);
+        margin: 1rem 0 0.5rem;
+        font-size: 1.1rem;
+      }
+      
+      .skills p {
+        margin-bottom: 1rem;
+      }
+      
+      .projectContainer {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        align-items: flex-start;
+      }
+      
+      .projectContainer img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        border-radius: 5px;
+      }
+      
+      .projectDescription h4 {
+        color: var(--light);
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+      }
+      
+      /* Contact Form */
+      .contactForm {
+        background-color: rgba(10, 10, 10, 0.5);
+        border-radius: 10px;
+        padding: 2rem;
+      }
+      
+      .formGroup {
+        margin-bottom: 1.5rem;
+      }
+      
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--light);
+      }
+      
+      input, textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        color: var(--light);
+        font-family: 'Poppins', sans-serif;
+        transition: var(--transition);
+      }
+      
+      input:focus, textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(0, 168, 255, 0.2);
+      }
+      
+      textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+      
+      .submitButton {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border: none;
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 5px 15px rgba(0, 168, 255, 0.2);
+      }
+      
+      .submitButton:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 168, 255, 0.3);
+      }
+      
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.1;
+        }
+        50% {
+          opacity: 0.2;
+        }
+        100% {
+          transform: scale(1.2);
+          opacity: 0.1;
+        }
+      }
+      
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .skillsAndProjects {
+          grid-template-columns: 1fr;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .heroSection {
+          flex-direction: column;
+          text-align: center;
+        }
+        
+        .profileImage {
+          margin-bottom: 2rem;
+        }
+        
+        .social-icons {
+          justify-content: center;
+        }
+        
+        .navigationMenu {
+          display: none;
+        }
+      }
+      
+      @media (max-width: 576px) {
+        .navBar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        
+        .navBar h1 {
+          margin-bottom: 1rem;
+        }
+        
+        .profileImage {
+          width: 220px;
+          height: 220px;
+        }
+        
+        .herosectionDetails h1 {
+          font-size: 2rem;
+        }
+        
+        .herosectionDetails h3 {
+          font-size: 1.2rem;
+        }
+        
+        section {
+          padding: 1.5rem;
+        }
+        
+        .projectContainer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class='main'>
+      <nav class='navBar'>
+        <h1>Martand Pangrekar</h1>
+        <div class='navigationMenu'>
+          <a href="#aboutMe">About Me</a>
+          <a href="#objective">Objective</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#training">Training</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#languages">Languages</a>
+          <a href="#contactForm">Contact</a>
+        </div>
+      </nav>
+      
+      <section class='heroSection'>
+        <img class='profileImage' src='./Photo.jpg' alt='Martand Pangrekar'/>
+        <div class='herosectionDetails'>
+          <h1>Martand M. Pangrekar</h1>
+          <h3>RTL Design Verification Engineer | VLSI Enthusiast</h3>
+          <div class="social-icons">
+            <a href="https://linkedin.com/in/martand-pangrekar-ab9826245" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:martandpangrekar0308@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="tel:+919922910937" aria-label="Phone"><i class="fas fa-phone"></i></a>
+          </div>
+        </div>
+      </section>
+      
+      <section class='aboutMe' id='aboutMe'>
+        <h1>ABOUT ME</h1>
+        <p> 
+          I am an RTL Design Verification Engineer with expertise in SystemVerilog and UVM. Currently working as a VLSI Design Trainee at Silicon Interfaces, I specialize in digital design, verification methodologies, and protocol implementation (AXI, PCIe). My passion lies in solving complex hardware challenges and contributing to cutting-edge VLSI projects. With a strong foundation in both theoretical concepts and practical applications, I strive to deliver high-quality verification solutions.
+        </p>
+      </section>
+      
+      <section class='resumeSection' id='objective'>
+        <h1>PROFESSIONAL OBJECTIVE</h1>
+        <p>As an RTL Design Verification Engineer with expertise in SystemVerilog and UVM, I aim to leverage my skills in cutting-edge VLSI design projects. I seek to contribute to advanced verification methodologies in a dynamic team environment while continuously expanding my knowledge in semiconductor technologies and verification techniques.</p>
+      </section>
+      
+      <section class='resumeSection' id='experience'>
+        <h1>PROFESSIONAL EXPERIENCE</h1>
+        <div class="experienceItem">
+          <h3>VLSI Design Trainee, Silicon Interfaces Pvt. Ltd.</h3>
+          <p class="date">February 2024 – Present</p>
+          <ul>
+            <li>Gained practical exposure to RTL design and verification concepts using Verilog and SystemVerilog</li>
+            <li>Worked extensively with UVM (Universal Verification Methodology) to develop reusable, scalable testbenches for protocol-level and IP-level verification</li>
+            <li>Applied SystemVerilog Assertions (SVA) for checking protocol compliance and validating functional correctness</li>
+            <li>Built and integrated Register Abstraction Layer (RAL) models for register-level verification and automation</li>
+            <li>Worked on industry-standard protocols including AXI and PCIe, focusing on transaction-level modeling and test scenarios</li>
+            <li>Involved in the development and debugging of testbenches using tools like Synopsys VCS, Verdi, and Mentor QuestaSim</li>
+            <li>Collaborated with senior engineers to enhance verification coverage and improve simulation efficiency</li>
+          </ul>
+        </div>
+      </section>
+      
+      <section class='resumeSection' id='education'>
+        <h1>EDUCATION</h1>
+        <div class="educationItem">
+          <h3>BTech in Electronics & Communication Engineering</h3>
+          <p class="institution">Dr. Babasaheb Ambedkar Technological University, Maharashtra</p>
+          <p class="date">2020 – 2023 | CGPA: 8.83</p>
+        </div>
+        <div class="educationItem">
+          <h3>Diploma in Electrical Engineering</h3>
+          <p class="institution">Gramin Polytechnic, Vishnupuri, Nanded</p>
+          <p class="date">2017 – 2020 | Percentage: 86.56%</p>
+        </div>
+        <div class="educationItem">
+          <h3>Secondary School Certificate (SSC)</h3>
+          <p class="institution">Shree Chhatrapati Shivaji High School, Sagroli</p>
+          <p class="date">2016 – 2017 | Percentage: 78.00%</p>
+        </div>
+      </section>
+
+      <section class='skillsAndProjects'>
+        <div class='skills' id='skills'>
+          <h1 class='cardHeading'>TECHNICAL SKILLS</h1>
+          <div class="skillsContainer">
+            <div class="skillsColumn">
+              <h3>HDL</h3>
+              <p>Verilog, SystemVerilog</p>
+              
+              <h3>Verification</h3>
+              <p>UVM, Constraint Random Coverage-Driven Verification, SVA</p>
+              
+              <h3>Digital Design</h3>
+              <p>Digital Circuits, FSM, Memories, CMOS Design, FPGA</p>
+            </div>
+            <div class="skillsColumn">
+              <h3>Scripting Languages</h3>
+              <p>Shell Scripting, Python, Perl, TCL</p>
+              
+              <h3>Tools</h3>
+              <p>ModelSim, QuestaSim, VCS, Verdi, Linux, QSIM, Visualizer</p>
+              
+              <h3>Protocols</h3>
+              <p>SPI, I2C, UART, APB, AXI, PCIe</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class='projects' id='projects'>
+          <h1 class='cardHeading'>PROJECTS</h1>
+          <div class='projectContainer'>
+            <img src='./pcie_img.png' alt='PCIe Protocol'/>
+            <div class='projectDescription'>
+                <p class="date">August 2024 – December 2024</p>
+              <h4>PCIe Protocol Design & Verification</h4>
+              <p>
+                • Designed PCIe enumeration architecture using Depth First Search (DFS) algorithm with hierarchical linked list structure<br>
+                • Implemented device discovery using BDF (Bus/Device/Function) addressing, assigning unique IDs to endpoints<br>
+                • Developed configuration space access via CF8/CFC port I/O for both Type 0 (endpoint) and Type 1 (bridge) transactions<br>
+                • Created TLP (Transaction Layer Packet) generation logic supporting Memory Read/Write operations<br>
+                • Implemented basic flow control with credit allocation for posted, non-posted, and completion packets<br>
+                • Structured PCIe hierarchy with root complex, switches, and endpoints to simulate multi-device connectivity<br>
+                • Built UVM-based verification environment with complete testbench components<br>
+              </p>
+            </div>
+          </div>
+          <div class='projectContainer'>
+            <img src='./spi_img.png' alt='SPI Protocol'/>
+            <div class='projectDescription'>
+                <p class="date">June 2023 – July 2023</p>
+              <h4>SPI Protocol UVM Verification</h4>
+              <p>
+                • Designed SPI protocol for serial communication between master and slave devices<br>
+                • Developed UVM-based testbenches to verify data transfer and control signal integrity<br>
+                • Implemented functional coverage model to ensure verification completeness<br>
+                • Built scoreboard to compare DUT output with expected reference model<br>
+                • Created reusable UVM components for scalable test environments<br>
+                • Used industry-standard tools for simulation, debugging, and waveform analysis<br>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class='resumeSection' id='training'>
+        <h1>PROFESSIONAL TRAINING</h1>
+        <div class="trainingItem">
+          <h3>Maven Silicon VLSI Design and Verification</h3>
+          <p class="date">January 2023 – December 2023</p>
+          <p>Specialization: Advanced VLSI Design And Verification</p>
+        </div>
+      </section>
+      
+      <section class='resumeSection' id='achievements'>
+        <h1>ACHIEVEMENTS</h1>
+        <ul>
+          <li>Awarded for "Data Analysis by Neura-AI" project</li>
+          <li>Completed Python Certification from Infosys Springboard</li>
+          <li>Participated in Arduino Workshop at college level</li>
+        </ul>
+      </section>
+      
+      <section class='resumeSection' id='languages'>
+        <h1>LANGUAGES</h1>
+        <div class="languagesContainer">
+          <li>English (Professional)</li>
+          <li>Hindi (Fluent)</li>
+          <li>Marathi (Native)</li>
+          <li>Japanese (N5)</li>
+        </div>
+      </section>
+      
+      <section class='contactForm' id='contactForm'>
+        <h1>GET IN TOUCH</h1>
+        <div class='formGroup'>
+          <label for='name'>Full Name</label>
+          <input type='text' id='name' placeholder='Your Name' required/>
+        </div>
+        <div class='formGroup'>
+          <label for='email'>Email</label>
+          <input type='email' id='email' placeholder='Your Email' required/>
+        </div>
+        <div class='formGroup'>
+          <label for='message'>Message</label>
+          <textarea id="message" placeholder="Let's discuss VLSI, UVM, or opportunities!" rows="5"></textarea>
+        </div>
+        <button class='submitButton'>Send Message</button>
+      </section>
+    </main>
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+      
+      // Form submission handler
+      const submitButton = document.querySelector('.submitButton');
+      if(submitButton) {
+        submitButton.addEventListener('click', function() {
+          const name = document.getElementById('name').value;
+          const email = document.getElementById('email').value;
+          const message = document.getElementById('message').value;
+          
+          if(name && email && message) {
+            alert(`Thank you, ${name}! Your message has been sent. I'll get back to you soon.`);
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+          } else {
+            alert('Please fill in all fields before submitting.');
+          }
+        });
+      }
+      
+      // Animation on scroll
+      const animateOnScroll = () => {
+        const sections = document.querySelectorAll('section');
+        
+        sections.forEach(section => {
+          const sectionTop = section.getBoundingClientRect().top;
+          const windowHeight = window.innerHeight;
+          
+          if(sectionTop < windowHeight * 0.75) {
+            section.style.opacity = '1';
+            section.style.transform = 'translateY(0)';
+          }
+        });
+      };
+      
+      // Initialize section animations
+      document.querySelectorAll('section').forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      });
+      
+      window.addEventListener('scroll', animateOnScroll);
+      window.addEventListener('load', animateOnScroll);
+    </script>
+  </body>
+</html>
